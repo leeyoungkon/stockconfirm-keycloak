@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stockconfirm-keycloak
+  labels:
+    app: stockconfirm-keycloak
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stockconfirm-keycloak
+  template:
+    metadata:
+      labels:
+        app: stockconfirm-keycloak
+    spec:
+      containers:
+        - name: stockconfirm-keycloak
+          image: yklee2002/stockconfirm-keycloak:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stockconfirm-keycloak-service
+  labels:
+    app: stockconfirm-keycloak
+spec:
+  type: ClusterIP
+  selector:
+    app: stockconfirm-keycloak
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+      name: http
